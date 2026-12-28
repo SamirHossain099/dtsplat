@@ -72,7 +72,7 @@ class TriMesh:
 
     @staticmethod
     def make_grid(nx: int, ny: int, size: float = 1.0, device="cpu", checker: bool = True) -> "TriMesh":
-        """Planar sheet in the XY plane, centered at origin — the toy-experiment mesh."""
+        """Planar sheet in the XY plane, centered at origin (the toy-experiment mesh)."""
         xs = torch.linspace(-size / 2, size / 2, nx, device=device)
         ys = torch.linspace(-size / 2, size / 2, ny, device=device)
         gy, gx = torch.meshgrid(ys, xs, indexing="ij")

@@ -4,3 +4,6 @@ numpy
 pillow
 tqdm
 pytest
+# evaluation and figures (scripts/revision)
+lpips
+matplotlib

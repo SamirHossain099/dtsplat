@@ -1,0 +1,266 @@
+{
+ "bouncingballs_pos_s0": {
+  "triangles": 322725,
+  "soft": {
+   "full_ms": 11.452187999966554,
+   "raster_ms": 3.6879849998513237
+  },
+  "opaque": {
+   "full_ms": 11.168267999892123,
+   "raster_ms": 3.4068959997966886
+  }
+ },
+ "bouncingballs_pos_s1": {
+  "triangles": 338926,
+  "soft": {
+   "full_ms": 11.855663000023924,
+   "raster_ms": 3.6935779999475926
+  },
+  "opaque": {
+   "full_ms": 11.424329000292346,
+   "raster_ms": 3.383466000086628
+  }
+ },
+ "bouncingballs_pos_s2": {
+  "triangles": 336216,
+  "soft": {
+   "full_ms": 11.641148999915458,
+   "raster_ms": 3.580958999809809
+  },
+  "opaque": {
+   "full_ms": 11.466357999597676,
+   "raster_ms": 3.2978540001204237
+  }
+ },
+ "hellwarrior_pos_s0": {
+  "triangles": 307291,
+  "soft": {
+   "full_ms": 10.213916000211611,
+   "raster_ms": 3.016341999755241
+  },
+  "opaque": {
+   "full_ms": 9.934813000145368,
+   "raster_ms": 2.7650249999715015
+  }
+ },
+ "hellwarrior_pos_s1": {
+  "triangles": 292055,
+  "soft": {
+   "full_ms": 9.628416000050493,
+   "raster_ms": 2.9216439998708665
+  },
+  "opaque": {
+   "full_ms": 9.33190299954731,
+   "raster_ms": 2.695689999964088
+  }
+ },
+ "hellwarrior_pos_s2": {
+  "triangles": 305659,
+  "soft": {
+   "full_ms": 9.863504999666475,
+   "raster_ms": 2.97963900025934
+  },
+  "opaque": {
+   "full_ms": 9.712103999918327,
+   "raster_ms": 2.745248999563046
+  }
+ },
+ "hook_pos_s0": {
+  "triangles": 257277,
+  "soft": {
+   "full_ms": 8.735353000229225,
+   "raster_ms": 2.5938300002599135
+  },
+  "opaque": {
+   "full_ms": 8.623804000089876,
+   "raster_ms": 2.430218000081368
+  }
+ },
+ "hook_pos_s1": {
+  "triangles": 260704,
+  "soft": {
+   "full_ms": 8.913997000199743,
+   "raster_ms": 2.6416329998755828
+  },
+  "opaque": {
+   "full_ms": 8.747225000406615,
+   "raster_ms": 2.454880000441335
+  }
+ },
+ "hook_pos_s2": {
+  "triangles": 261846,
+  "soft": {
+   "full_ms": 8.798129999777302,
+   "raster_ms": 2.5997780001489446
+  },
+  "opaque": {
+   "full_ms": 8.542500999756157,
+   "raster_ms": 2.4230849999003112
+  }
+ },
+ "jumpingjacks_pos_s0": {
+  "triangles": 170990,
+  "soft": {
+   "full_ms": 6.494782000081614,
+   "raster_ms": 2.401440999819897
+  },
+  "opaque": {
+   "full_ms": 6.197849999880418,
+   "raster_ms": 2.134859000216238
+  }
+ },
+ "jumpingjacks_pos_s1": {
+  "triangles": 166390,
+  "soft": {
+   "full_ms": 6.374718000297435,
+   "raster_ms": 2.337592000258155
+  },
+  "opaque": {
+   "full_ms": 6.140507999807596,
+   "raster_ms": 2.1348640002543107
+  }
+ },
+ "jumpingjacks_pos_s2": {
+  "triangles": 156959,
+  "soft": {
+   "full_ms": 6.101357000297867,
+   "raster_ms": 2.315985999885015
+  },
+  "opaque": {
+   "full_ms": 5.9749759995611385,
+   "raster_ms": 2.127244000439532
+  }
+ },
+ "lego_pos_s0": {
+  "triangles": 754005,
+  "soft": {
+   "full_ms": 21.451654999982566,
+   "raster_ms": 4.402367000002414
+  },
+  "opaque": {
+   "full_ms": 21.2505459995009,
+   "raster_ms": 4.154847000027075
+  }
+ },
+ "lego_pos_s1": {
+  "triangles": 751806,
+  "soft": {
+   "full_ms": 21.500775000313297,
+   "raster_ms": 4.401084000128321
+  },
+  "opaque": {
+   "full_ms": 21.11962599970866,
+   "raster_ms": 4.139808000181802
+  }
+ },
+ "lego_pos_s2": {
+  "triangles": 756320,
+  "soft": {
+   "full_ms": 21.542906000395305,
+   "raster_ms": 4.423820999800228
+  },
+  "opaque": {
+   "full_ms": 21.38719500042498,
+   "raster_ms": 4.156475000199862
+  }
+ },
+ "mutant_pos_s0": {
+  "triangles": 225929,
+  "soft": {
+   "full_ms": 7.6750459999311715,
+   "raster_ms": 2.4571069999365136
+  },
+  "opaque": {
+   "full_ms": 7.6821149996249005,
+   "raster_ms": 2.2661320003680885
+  }
+ },
+ "mutant_pos_s1": {
+  "triangles": 259119,
+  "soft": {
+   "full_ms": 8.763072000001557,
+   "raster_ms": 2.566207000054419
+  },
+  "opaque": {
+   "full_ms": 8.482435999903828,
+   "raster_ms": 2.3941799998283386
+  }
+ },
+ "mutant_pos_s2": {
+  "triangles": 255014,
+  "soft": {
+   "full_ms": 8.75822399975732,
+   "raster_ms": 2.6156309997895733
+  },
+  "opaque": {
+   "full_ms": 8.542484000208788,
+   "raster_ms": 2.440612000063993
+  }
+ },
+ "standup_pos_s0": {
+  "triangles": 215075,
+  "soft": {
+   "full_ms": 7.628989999648184,
+   "raster_ms": 2.524150999961421
+  },
+  "opaque": {
+   "full_ms": 7.386694999877363,
+   "raster_ms": 2.329203999834135
+  }
+ },
+ "standup_pos_s1": {
+  "triangles": 226788,
+  "soft": {
+   "full_ms": 8.158868000027724,
+   "raster_ms": 2.6108729996485636
+  },
+  "opaque": {
+   "full_ms": 7.90237299981527,
+   "raster_ms": 2.4112740001874045
+  }
+ },
+ "standup_pos_s2": {
+  "triangles": 228885,
+  "soft": {
+   "full_ms": 7.948382000322454,
+   "raster_ms": 2.587135000503622
+  },
+  "opaque": {
+   "full_ms": 7.782772000064142,
+   "raster_ms": 2.402435000403784
+  }
+ },
+ "trex_pos_s0": {
+  "triangles": 329145,
+  "soft": {
+   "full_ms": 10.75613200024236,
+   "raster_ms": 2.9634250001981854
+  },
+  "opaque": {
+   "full_ms": 10.53337300021667,
+   "raster_ms": 2.7394929999718443
+  }
+ },
+ "trex_pos_s1": {
+  "triangles": 327045,
+  "soft": {
+   "full_ms": 10.748779000132345,
+   "raster_ms": 2.956292000017129
+  },
+  "opaque": {
+   "full_ms": 10.626156000071205,
+   "raster_ms": 2.712493000435643
+  }
+ },
+ "trex_pos_s2": {
+  "triangles": 336557,
+  "soft": {
+   "full_ms": 10.973959999973886,
+   "raster_ms": 2.992860999656841
+  },
+  "opaque": {
+   "full_ms": 10.852613000315614,
+   "raster_ms": 2.767137999762781
+  }
+ }
+}

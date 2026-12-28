@@ -1,5 +1,5 @@
-﻿diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
-index 316b20f..08bbc73 100644
+diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
+index 316b20f..88c4604 100644
 --- a/scene/dataset_readers.py
 +++ b/scene/dataset_readers.py
 @@ -91,7 +91,7 @@ def resize_to_multiple(tensor, multiple=28):
@@ -11,6 +11,15 @@ index 316b20f..08bbc73 100644
      model.eval().cuda()
  
      cam_infos = []
+@@ -303,7 +303,7 @@ def readCamerasFromTransforms(path, transformsfile, white_background, extension=
+ 
+             norm_data = im_data / 255.0
+             arr = norm_data[:,:,:3] * norm_data[:, :, 3:4] + bg * (1 - norm_data[:, :, 3:4])
+-            image = Image.fromarray(np.array(arr*255.0, dtype=np.byte), "RGB")
++            image = Image.fromarray(np.array(arr*255.0, dtype=np.uint8), "RGB")
+ 
+             fovy = focal2fov(fov2focal(fovx, image.size[0]), image.size[1])
+             FovY = fovy 
 diff --git a/scene/triangle_model.py b/scene/triangle_model.py
 index f70a240..a2cd6e8 100644
 --- a/scene/triangle_model.py
@@ -54,15 +63,3 @@ index e88aaf4..6002572 100644
  
  #include <cuda.h>
  #include <cuda_runtime.h>
-diff --git a/submodules/diff-triangle2-rasterization b/submodules/diff-triangle2-rasterization
---- a/submodules/diff-triangle2-rasterization
-+++ b/submodules/diff-triangle2-rasterization
-@@ -1 +1 @@
--Subproject commit 42e62aaf03f87835105ed84dd8ed513efd458716
-+Subproject commit 42e62aaf03f87835105ed84dd8ed513efd458716-dirty
-diff --git a/submodules/simple-knn b/submodules/simple-knn
---- a/submodules/simple-knn
-+++ b/submodules/simple-knn
-@@ -1 +1 @@
--Subproject commit 86710c2d4b46680c02301765dd79e465819c8f19
-+Subproject commit 86710c2d4b46680c02301765dd79e465819c8f19-dirty

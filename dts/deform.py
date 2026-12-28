@@ -1,7 +1,7 @@
 """Deformation models mapping (rest vertex, time) -> deformed vertex.
 
-Option A: DeformationMLP — per-vertex displacement field (D-NeRF style baseline).
-Option B: ControlNodeDeformer — sparse control nodes with blended rigid
+Option A: DeformationMLP, a per-vertex displacement field (D-NeRF style baseline).
+Option B: ControlNodeDeformer, sparse control nodes with blended rigid
 transforms (LBS). This is the preferred model: rigidity lives at the nodes and
 the ARAP term operates on the true triangle graph.
 
@@ -32,10 +32,11 @@ class PositionalEncoding(nn.Module):
         return torch.cat([x, enc], dim=-1) if self.include_input else enc
 
 
-def _mlp(in_dim: int, hidden: int, depth: int, out_dim: int) -> nn.Sequential:
-    layers: list[nn.Module] = [nn.Linear(in_dim, hidden), nn.ReLU(inplace=True)]
+def _mlp(in_dim: int, hidden: int, depth: int, out_dim: int,
+         activation: type[nn.Module] = nn.ReLU) -> nn.Sequential:
+    layers: list[nn.Module] = [nn.Linear(in_dim, hidden), activation()]
     for _ in range(depth - 1):
-        layers += [nn.Linear(hidden, hidden), nn.ReLU(inplace=True)]
+        layers += [nn.Linear(hidden, hidden), activation()]
     last = nn.Linear(hidden, out_dim)
     nn.init.zeros_(last.weight)
     nn.init.zeros_(last.bias)
@@ -91,7 +92,8 @@ class ControlNodeDeformer(nn.Module):
 
     def __init__(self, rest_verts: torch.Tensor, num_nodes: int = 32, knn: int = 4,
                  hidden: int = 128, depth: int = 4, t_freqs: int = 4, node_feat_dim: int = 32,
-                 learn_skinning: bool = False):
+                 learn_skinning: bool = False, activation: str = "relu",
+                 node_init: str = "noise"):
         super().__init__()
         node_idx = farthest_point_sampling(rest_verts, num_nodes)
         nodes = rest_verts[node_idx].clone()
@@ -107,20 +109,35 @@ class ControlNodeDeformer(nn.Module):
             self.skin_logits = nn.Parameter(torch.empty(0))
         self.rebuild_skinning(rest_verts)
 
-        self.node_feats = nn.Parameter(torch.randn(K, node_feat_dim) * 0.01)
+        if node_init == "pos":
+            # encode where each node is, so the network can move neighbours differently from the
+            # first step; with 0.01 noise all nodes look alike and local motion averages out
+            lo, hi = nodes.min(0).values, nodes.max(0).values
+            unit = 2 * (nodes - lo) / (hi - lo).clamp(min=1e-8) - 1
+            feats = PositionalEncoding(4).to(nodes.device)(unit)
+            node_feat_dim = feats.shape[1]
+        else:
+            feats = torch.randn(K, node_feat_dim) * 0.01
+        self.node_feats = nn.Parameter(feats)
         self.pe_t = PositionalEncoding(t_freqs)
         in_dim = node_feat_dim + self.pe_t.out_dim(1)
-        self.net = _mlp(in_dim, hidden, depth, 9)  # 6D rotation + 3 translation, zero-init
+        # relu: all nodes feed the net nearly the same input, so a whole layer can die at once,
+        # after which the output no longer depends on time (observed on lego)
+        self.net = _mlp(in_dim, hidden, depth, 9,  # 6D rotation + 3 translation, zero-init
+                        {"relu": nn.ReLU, "silu": nn.SiLU}[activation])
 
     @torch.no_grad()
     def rebuild_skinning(self, rest_verts: torch.Tensor) -> None:
         """Recompute vertex->node k-NN candidates and RBF weights. Call after
         the vertex set changes (pruning/densification): nodes and the learned
         per-node transform MLP are untouched, so the deformation survives.
-        With learn_skinning, logits re-init from RBF for the new vertex set —
+        With learn_skinning, logits re-init from RBF for the new vertex set:
         recreate the optimizer afterwards so it tracks the new parameter."""
-        d2 = torch.cdist(rest_verts, self.nodes).pow(2)          # (V, K)
-        nn_d2, nn_idx = d2.topk(self.knn, dim=1, largest=False)  # (V, k)
+        # in slices: the full (V, K) table is several GB for a million vertices and ran lego out of memory
+        parts = [torch.cdist(v, self.nodes).pow(2).topk(self.knn, dim=1, largest=False)
+                 for v in rest_verts.split(100_000)]
+        nn_d2 = torch.cat([q.values for q in parts])             # (V, k)
+        nn_idx = torch.cat([q.indices for q in parts])
         sigma2 = nn_d2[:, -1].mean().clamp(min=1e-8)
         w = torch.exp(-nn_d2 / sigma2)
         w = w / w.sum(dim=1, keepdim=True).clamp(min=1e-8)
@@ -148,7 +165,7 @@ class ControlNodeDeformer(nn.Module):
 
     def forward(self, verts: torch.Tensor, t: torch.Tensor,
                 detach_skinning: bool = False) -> torch.Tensor:
-        """detach_skinning: use for regularizer branches — rigidity priors
+        """detach_skinning: use for regularizer branches: rigidity priors
         otherwise learn to suppress motion via the skinning lever instead of
         constraining the motion itself."""
         R, trans = self.node_transforms(t)                       # (K,3,3), (K,3)

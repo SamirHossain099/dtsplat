@@ -1,0 +1,122 @@
+{
+ "bouncingballs_r0_node": {
+  "gaussians": 159545,
+  "full_ms": 6.391622999799438,
+  "raster_ms": 2.283117999904789
+ },
+ "bouncingballs_r1_node": {
+  "gaussians": 178607,
+  "full_ms": 6.773877999512479,
+  "raster_ms": 2.4826979998033494
+ },
+ "bouncingballs_r2_node": {
+  "gaussians": 172360,
+  "full_ms": 7.64361200039275,
+  "raster_ms": 2.84072800015565
+ },
+ "hellwarrior_r0_node": {
+  "gaussians": 39488,
+  "full_ms": 4.287161999964155,
+  "raster_ms": 0.6985320005333051
+ },
+ "hellwarrior_r1_node": {
+  "gaussians": 38312,
+  "full_ms": 3.514412999502383,
+  "raster_ms": 0.6785709998803213
+ },
+ "hellwarrior_r2_node": {
+  "gaussians": 39201,
+  "full_ms": 3.910598999937065,
+  "raster_ms": 0.6896860001143068
+ },
+ "hook_r0_node": {
+  "gaussians": 117292,
+  "full_ms": 4.357716999948025,
+  "raster_ms": 0.9299219999229535
+ },
+ "hook_r1_node": {
+  "gaussians": 113314,
+  "full_ms": 5.547947000013664,
+  "raster_ms": 0.9348029998363927
+ },
+ "hook_r2_node": {
+  "gaussians": 117556,
+  "full_ms": 5.165511000086553,
+  "raster_ms": 0.9513550001429394
+ },
+ "jumpingjacks_r0_node": {
+  "gaussians": 89792,
+  "full_ms": 4.979927000240423,
+  "raster_ms": 0.9909749997314066
+ },
+ "jumpingjacks_r1_node": {
+  "gaussians": 91365,
+  "full_ms": 4.50230099959299,
+  "raster_ms": 0.9435810003196821
+ },
+ "jumpingjacks_r2_node": {
+  "gaussians": 90804,
+  "full_ms": 4.025254999869503,
+  "raster_ms": 0.9952300001168624
+ },
+ "lego_r0_node": {
+  "gaussians": 241479,
+  "full_ms": 7.422759999753907,
+  "raster_ms": 1.720670000067912
+ },
+ "lego_r1_node": {
+  "gaussians": 238410,
+  "full_ms": 7.241116999648511,
+  "raster_ms": 1.6826190002029762
+ },
+ "lego_r2_node": {
+  "gaussians": 238457,
+  "full_ms": 6.130710000288673,
+  "raster_ms": 1.6126120003173128
+ },
+ "mutant_r0_node": {
+  "gaussians": 141274,
+  "full_ms": 4.777159999939613,
+  "raster_ms": 1.1513039999408647
+ },
+ "mutant_r1_node": {
+  "gaussians": 137739,
+  "full_ms": 5.803763999720104,
+  "raster_ms": 1.1655829998198897
+ },
+ "mutant_r2_node": {
+  "gaussians": 139941,
+  "full_ms": 4.879416000330821,
+  "raster_ms": 1.1311969999223948
+ },
+ "standup_r0_node": {
+  "gaussians": 84328,
+  "full_ms": 3.910759999998845,
+  "raster_ms": 0.913674000184983
+ },
+ "standup_r1_node": {
+  "gaussians": 84859,
+  "full_ms": 4.9761639995267615,
+  "raster_ms": 0.9617129998514429
+ },
+ "standup_r2_node": {
+  "gaussians": 84872,
+  "full_ms": 4.404441000078805,
+  "raster_ms": 0.9242360002826899
+ },
+ "trex_r0_node": {
+  "gaussians": 183140,
+  "full_ms": 5.591487999772653,
+  "raster_ms": 1.5447900001890957
+ },
+ "trex_r1_node": {
+  "gaussians": 176897,
+  "full_ms": 6.6521010000724345,
+  "raster_ms": 1.505662999697961
+ },
+ "trex_r2_node": {
+  "gaussians": 185330,
+  "full_ms": 6.785080999834463,
+  "raster_ms": 1.5600550000090152
+ }
+}

@@ -29,7 +29,7 @@ print(f"weights min={float(w.min()):.4f} max={float(w.max()):.4f} mean={float(w.
 print(f"sigma = {float(triangles.get_sigma):.6f}")
 
 cams = scene.getTestCameras()
-attach_times(cams, dataset.source_path)
+attach_times(cams, dataset.source_path, "test")
 bg = torch.tensor([1, 1, 1], dtype=torch.float32, device="cuda")
 
 # load deformer if present

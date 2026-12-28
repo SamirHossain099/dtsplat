@@ -1,0 +1,38 @@
+diff --git a/rasterize_points.cu b/rasterize_points.cu
+index ee9f828..14de516 100644
+--- a/rasterize_points.cu
++++ b/rasterize_points.cu
+@@ -10,7 +10,14 @@
+  */
+ 
+ #include <math.h>
++// torch/extension.h breaks under nvcc+MSVC on torch>=2.9 (C2872 'std' ambiguous);
++// build fix only, no change to the rasterizer.
++#ifdef __CUDACC__
++#include <ATen/ATen.h>
++#include <torch/types.h>
++#else
+ #include <torch/extension.h>
++#endif
+ #include <cstdio>
+ #include <sstream>
+ #include <iostream>
+diff --git a/rasterize_points.h b/rasterize_points.h
+index 2fc5e72..bbca2a8 100644
+--- a/rasterize_points.h
++++ b/rasterize_points.h
+@@ -10,7 +10,14 @@
+  */
+ 
+ #pragma once
++// torch/extension.h breaks under nvcc+MSVC on torch>=2.9 (C2872 'std' ambiguous);
++// build fix only, no change to the rasterizer.
++#ifdef __CUDACC__
++#include <ATen/ATen.h>
++#include <torch/types.h>
++#else
+ #include <torch/extension.h>
++#endif
+ #include <cstdio>
+ #include <tuple>
+ #include <string>

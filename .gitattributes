@@ -1,0 +1,2 @@
+# Patches must keep LF line endings on every platform, or git apply rejects them.
+*.patch text eol=lf

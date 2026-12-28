@@ -4,7 +4,7 @@ Provides:
 - import path setup for the TS+ modules and compiled extensions
 - render_deformed(): TS+'s render() with a vertex override, so a deformation
   model can move vertices before rasterization (the rasterizer is already
-  differentiable w.r.t. vertices — no CUDA changes needed)
+  differentiable w.r.t. vertices, no CUDA changes needed)
 - attach_times(): map D-NeRF per-frame `time` onto TS+ Camera objects
 """
 
@@ -87,42 +87,34 @@ def render_deformed(viewpoint_camera, pc, pipe, bg_color: torch.Tensor,
     }
 
 
-def attach_times(cameras, scene_path: str | os.PathLike, split_files=("transforms_train.json",
-                                                                      "transforms_test.json",
-                                                                      "transforms_val.json"),
+def attach_times(cameras, scene_path: str | os.PathLike, split: str,
                  load_alpha: bool = False) -> None:
     """Set cam.time (and optionally cam.gt_alpha) on TS+ Camera objects from
-    D-NeRF transforms json, matched by image name.
+    transforms_<split>.json, matched by image name within that split only.
+
+    D-NeRF repeats file names across splits (train/r_000, val/r_000, ...), so a frame is looked up
+    in its own split, and a duplicate or missing name is an error.
 
     gt_alpha enables random-background training: junk triangles that hide by
     matching a fixed background color can't match a random one, so the
     photometric loss forces them transparent and pruning removes them.
     """
     name_to_frame: dict[str, tuple[float, Path]] = {}
-    for tf in split_files:
-        p = Path(scene_path) / tf
-        if not p.exists():
-            continue
-        meta = json.loads(p.read_text())
-        for fr in meta["frames"]:
-            stem = Path(fr["file_path"]).stem
-            img_path = Path(scene_path) / (fr["file_path"].lstrip("./") + ".png")
-            name_to_frame[stem] = (float(fr.get("time", 0.0)), img_path)
+    meta = json.loads((Path(scene_path) / f"transforms_{split}.json").read_text())
+    for fr in meta["frames"]:
+        stem = Path(fr["file_path"]).stem
+        if stem in name_to_frame:
+            raise ValueError(f"duplicate image name {stem} in split {split}")
+        img_path = Path(scene_path) / (fr["file_path"].lstrip("./") + ".png")
+        name_to_frame[stem] = (float(fr.get("time", 0.0)), img_path)
 
     import numpy as np
     from PIL import Image
 
-    missing = 0
     for cam in cameras:
-        entry = name_to_frame.get(cam.image_name)
-        if entry is None:
-            missing += 1
-            cam.time = 0.0
-            continue
+        entry = name_to_frame[cam.image_name]  # a missing frame is an error, not time 0
         cam.time = entry[0]
         if load_alpha:
             im = np.asarray(Image.open(entry[1]), dtype=np.float32) / 255.0
             a = im[..., 3:4] if im.shape[-1] == 4 else np.ones_like(im[..., :1])
             cam.gt_alpha = torch.from_numpy(a).permute(2, 0, 1)  # (1, H, W), CPU
-    if missing:
-        print(f"[attach_times] WARNING: {missing}/{len(cameras)} cameras had no time entry")

@@ -61,7 +61,7 @@ def load_model(scene_name: str, model_dir: str):
             learn_skinning="skin_logits" in ck["state"]).cuda()
     deformer.load_state_dict(ck["state"])
     cams = scene.getTestCameras()
-    attach_times(cams, dataset.source_path)
+    attach_times(cams, dataset.source_path, "test")
     return triangles, deformer, cams, pipe, it
 
 

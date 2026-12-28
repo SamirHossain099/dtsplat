@@ -1,6 +1,7 @@
 # Deny by default: only the package, its scripts and its documentation are tracked.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/LICENSE
 !/CITATION.cff
@@ -10,6 +11,7 @@
 !/scripts/
 !/patches/
 !/tests/
+!/results/
 __pycache__/
 *.pyc
 .pytest_cache/

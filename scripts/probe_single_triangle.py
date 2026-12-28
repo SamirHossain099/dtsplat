@@ -61,7 +61,7 @@ for sigma in (0.3, 0.05, 0.005):
     cover = float((target.sum(0) > 0.01).float().mean())
     print(f"\n=== sigma={sigma}  target: max={float(target.max()):.3f} coverage={cover:.4f}")
     if float(target.max()) < 0.01:
-        print("  triangle not rendered — check culling/conventions")
+        print("  triangle not rendered: check culling/conventions")
         continue
 
     # finite-difference validation of the analytic gradient at the offset pose

@@ -3,7 +3,7 @@
 A checkered sheet waves over time (GT deformation). We render target images
 from a few cameras at several timesteps, then optimize a deformation model
 (per-vertex MLP or control nodes) from photometric loss + ARAP + edge
-regularization — never seeing the GT geometry. Success = low vertex error at
+regularization, never seeing the GT geometry. Success = low vertex error at
 held-out times, proving the Stage-2 optimization loop works before touching
 real data or the TS+ CUDA rasterizer.
 

@@ -1,0 +1,602 @@
+[
+ {
+  "saturated": false,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 1.0059907542893312,
+  "cos": 0.9939675458038819,
+  "cos_min": 0.9703505688715711
+ },
+ {
+  "saturated": false,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999976977283813,
+  "cos": 0.9999999562828257,
+  "cos_min": 0.9999848364275975
+ },
+ {
+  "saturated": false,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999984263070604,
+  "cos": 0.9999999716798607,
+  "cos_min": 0.9999749553304007
+ },
+ {
+  "saturated": false,
+  "sigma": 1.0,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9996505763035659,
+  "cos": 0.9999829623114516,
+  "cos_min": 0.9868822537978447
+ },
+ {
+  "saturated": false,
+  "sigma": 1.0,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.00000334634983,
+  "cos": 0.9999999480275077,
+  "cos_min": 0.9998401941847672
+ },
+ {
+  "saturated": false,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9882814282773127,
+  "cos": 0.9955147587216909,
+  "cos_min": 0.9789212025658979
+ },
+ {
+  "saturated": false,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999890563905862,
+  "cos": 0.9999996744660034,
+  "cos_min": 0.9999977276585105
+ },
+ {
+  "saturated": false,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999636580677598,
+  "cos": 0.9999996047133961,
+  "cos_min": 0.9999961250447695
+ },
+ {
+  "saturated": false,
+  "sigma": 0.333,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9976975704439939,
+  "cos": 0.9997827859281136,
+  "cos_min": 0.9785961124123604
+ },
+ {
+  "saturated": false,
+  "sigma": 0.333,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999892577113002,
+  "cos": 0.9999996706034482,
+  "cos_min": 0.9999917329401349
+ },
+ {
+  "saturated": false,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9695480432723544,
+  "cos": 0.9985374620352357,
+  "cos_min": 0.9608514451386176
+ },
+ {
+  "saturated": false,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.0000237389259499,
+  "cos": 0.9999993962814824,
+  "cos_min": 0.9999960732636584
+ },
+ {
+  "saturated": false,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999275687555511,
+  "cos": 0.9999991499954779,
+  "cos_min": 0.999985755826407
+ },
+ {
+  "saturated": false,
+  "sigma": 0.1,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.991155696382289,
+  "cos": 0.9998949284662855,
+  "cos_min": 0.9098388384780124
+ },
+ {
+  "saturated": false,
+  "sigma": 0.1,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999797098330858,
+  "cos": 0.999998961138,
+  "cos_min": 0.999982134947217
+ },
+ {
+  "saturated": false,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9585299043710085,
+  "cos": 0.9835738813751582,
+  "cos_min": 0.946824796145428
+ },
+ {
+  "saturated": false,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.0000564530352645,
+  "cos": 0.9999992377516339,
+  "cos_min": 0.9999950743078627
+ },
+ {
+  "saturated": false,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999138476873419,
+  "cos": 0.9999987431163373,
+  "cos_min": 0.9999761905333587
+ },
+ {
+  "saturated": false,
+  "sigma": 0.01,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9896098855807703,
+  "cos": 0.999958962315763,
+  "cos_min": 0.8773566525091498
+ },
+ {
+  "saturated": false,
+  "sigma": 0.01,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.0000065124355555,
+  "cos": 0.9999978867560498,
+  "cos_min": 0.9999772284657852
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 1.006512397870307,
+  "cos": 0.9957386782213498,
+  "cos_min": 0.9672221597476904
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999975068871969,
+  "cos": 0.9999999572355334,
+  "cos_min": 0.9999977088530279
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999975690862442,
+  "cos": 0.9999999655230736,
+  "cos_min": 0.999999737266132
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9998003070723187,
+  "cos": 0.999985673735289,
+  "cos_min": 0.9998251007744321
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.0000229701520742,
+  "cos": 0.999999890284473,
+  "cos_min": 0.9999968655873301
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 1.0066562647699282,
+  "cos": 0.9957386976051699,
+  "cos_min": 0.9672224082449513
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 0.9999974973106335,
+  "cos": 0.9999999572168545,
+  "cos_min": 0.9999991286714631
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": false,
+  "ratio": 0.9999975464690791,
+  "cos": 0.9999999654994713,
+  "cos_min": 0.9999997372641303
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 0.9998003626103156,
+  "cos": 0.9999856728988112,
+  "cos_min": 0.9998250991833485
+ },
+ {
+  "saturated": true,
+  "sigma": 1.0,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 1.0000089479170609,
+  "cos": 0.9999998981264682,
+  "cos_min": 0.9999986177676581
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9983751254600708,
+  "cos": 0.9953397413997441,
+  "cos_min": 0.968418128793756
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.0013879453932,
+  "cos": 0.9999976661515121,
+  "cos_min": 0.9999904731012091
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999674092282359,
+  "cos": 0.999999564731118,
+  "cos_min": 0.9999959170407124
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9972644530304395,
+  "cos": 0.9997680446319018,
+  "cos_min": 0.9580800987084039
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.000778580560143,
+  "cos": 0.9999967354288299,
+  "cos_min": 0.9999203522982671
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 0.9983548207146753,
+  "cos": 0.9953311099494269,
+  "cos_min": 0.9685014577982964
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 1.0000226640212315,
+  "cos": 0.9999997805971299,
+  "cos_min": 0.9999938304415782
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": false,
+  "ratio": 0.9999674169839664,
+  "cos": 0.9999995648083126,
+  "cos_min": 0.9999959170346965
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 0.99733592672159,
+  "cos": 0.9997685745787025,
+  "cos_min": 0.9580794864490378
+ },
+ {
+  "saturated": true,
+  "sigma": 0.333,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 0.9999960369265777,
+  "cos": 0.9999992073249075,
+  "cos_min": 0.9999669328919102
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.996816422931313,
+  "cos": 0.9937502546662326,
+  "cos_min": 0.942618837763476
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.0058278464342791,
+  "cos": 0.9999838931491342,
+  "cos_min": 0.999904371495408
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999745098676411,
+  "cos": 0.9999987275902263,
+  "cos_min": 0.999984800977284
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9917850495781833,
+  "cos": 0.999834430009546,
+  "cos_min": 0.8469869808000058
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.0070516040221078,
+  "cos": 0.9999619156889156,
+  "cos_min": 0.9998465516100267
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 0.9968480242100155,
+  "cos": 0.9937497658394389,
+  "cos_min": 0.9426923302387206
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 1.0000683025543413,
+  "cos": 0.9999994275492117,
+  "cos_min": 0.9999859931331893
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": false,
+  "ratio": 0.9999742828219401,
+  "cos": 0.9999987275025415,
+  "cos_min": 0.9999848008997777
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 0.9917810966406003,
+  "cos": 0.9998347175292743,
+  "cos_min": 0.8470000213270737
+ },
+ {
+  "saturated": true,
+  "sigma": 0.1,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 1.0001587271353536,
+  "cos": 0.9999972184690209,
+  "cos_min": 0.9999545516895041
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9962611158458595,
+  "cos": 0.9857911839105893,
+  "cos_min": 0.8516811988133202
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.2459153379139964,
+  "cos": 0.9841349291097812,
+  "cos_min": 0.9511455581655013
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": true,
+  "ratio": 0.9999556949333588,
+  "cos": 0.9999975540986346,
+  "cos_min": 0.9999738812214551
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": true,
+  "ratio": 0.9936865425533838,
+  "cos": 0.9997470852372194,
+  "cos_min": 0.7980024746262995
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": true,
+  "ratio": 1.357590807031733,
+  "cos": 0.9581680912789374,
+  "cos_min": 0.7902223565171167
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 0.9964256395050651,
+  "cos": 0.9859026608241517,
+  "cos_min": 0.8518712080805209
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 1.00898260297321,
+  "cos": 0.9985002538049836,
+  "cos_min": 0.9858248604221822
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "colour",
+  "parameter": "sh",
+  "reference_cap_gradient": false,
+  "ratio": 0.9999557119420377,
+  "cos": 0.9999975540031045,
+  "cos_min": 0.9999738812915546
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "mask",
+  "parameter": "position",
+  "reference_cap_gradient": false,
+  "ratio": 0.9913859016973778,
+  "cos": 0.9998227974078613,
+  "cos_min": 0.7992628559570047
+ },
+ {
+  "saturated": true,
+  "sigma": 0.01,
+  "output": "mask",
+  "parameter": "opacity",
+  "reference_cap_gradient": false,
+  "ratio": 1.0085694795834836,
+  "cos": 0.9872029374430435,
+  "cos_min": 0.9088207332443851
+ }
+]

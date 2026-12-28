@@ -1,0 +1,17 @@
+diff --git a/spatial.h b/spatial.h
+index 280c953..8162c9e 100644
+--- a/spatial.h
++++ b/spatial.h
+@@ -9,6 +9,11 @@
+  * For inquiries contact  george.drettakis@inria.fr
+  */
+ 
++#ifdef __CUDACC__
++#include <ATen/ATen.h>
++#include <torch/types.h>
++#else
+ #include <torch/extension.h>
++#endif
+ 
+ torch::Tensor distCUDA2(const torch::Tensor& points);
+\ No newline at end of file

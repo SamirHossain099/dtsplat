@@ -28,7 +28,7 @@ dataset, opt, pipe = lp.extract(args), op.extract(args), pp.extract(args)
 triangles = TriangleModel(dataset.sh_degree)
 scene = Scene(dataset, triangles, opt.set_weight, opt.set_sigma, load_iteration=-1, shuffle=False)
 cams = scene.getTrainCameras()
-attach_times(cams, dataset.source_path)
+attach_times(cams, dataset.source_path, "train")
 cam = next(c for c in cams if abs(c.time - 0.5) < 0.05)
 bg = torch.tensor([0, 0, 0], dtype=torch.float32, device="cuda")
 

@@ -42,7 +42,7 @@ def photometric_loss(pred: torch.Tensor, target: torch.Tensor, lambda_dssim: flo
 
 
 def edge_length_loss(mesh: TriMesh, deformed: torch.Tensor) -> torch.Tensor:
-    """Relative squared change of edge lengths — cheap stretch penalty."""
+    """Relative squared change of edge lengths, a cheap stretch penalty."""
     rest_len = mesh.edge_lengths()
     def_len = mesh.edge_lengths(deformed)
     return ((def_len - rest_len) / rest_len.clamp(min=1e-8)).pow(2).mean()
@@ -51,7 +51,7 @@ def edge_length_loss(mesh: TriMesh, deformed: torch.Tensor) -> torch.Tensor:
 def edge_hinge_loss(mesh: TriMesh, deformed: torch.Tensor, threshold: float = 2.0) -> torch.Tensor:
     """Penalize only extreme stretch (needle triangles): zero cost below
     `threshold`x rest length, quadratic beyond. Articulation stretches edges
-    <2x; LBS-boundary needles stretch 10-100x — this separates them, unlike
+    <2x; LBS-boundary needles stretch 10-100x. This separates them, unlike
     the full edge loss which taxes all motion (~1.1 dB, v9/v13/v14)."""
     rest_len = mesh.edge_lengths()
     def_len = mesh.edge_lengths(deformed)

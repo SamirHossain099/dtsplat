@@ -4,8 +4,8 @@ This is the core differentiator vs. Gaussian methods like SC-GS, which can only
 approximate rigidity over an unstructured point soup: here the one-ring
 neighborhoods come from real shared-vertex connectivity.
 
-Local step (per-vertex rotation fit via SVD) is done under no_grad — the
-standard local/global treatment — so gradients flow through the deformed
+Local step (per-vertex rotation fit via SVD) is done under no_grad (the
+standard local/global treatment), so gradients flow through the deformed
 positions only, which keeps the SVD out of the backward pass and the
 optimization stable.
 """

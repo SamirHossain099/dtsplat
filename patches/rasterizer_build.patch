@@ -1,0 +1,73 @@
+diff --git a/cuda_rasterizer/forward.cu b/cuda_rasterizer/forward.cu
+index 72652ff..8418a68 100644
+--- a/cuda_rasterizer/forward.cu
++++ b/cuda_rasterizer/forward.cu
+@@ -25,6 +25,9 @@
+  #include <cooperative_groups.h>
+  #include <cooperative_groups/reduce.h>
+  namespace cg = cooperative_groups;
++
++ // MSVC has no uint typedef (glibc provides it on Linux)
++ typedef unsigned int uint;
+  
+  
+  
+@@ -392,7 +395,7 @@
+ 	 }
+  
+ 	   
+-	 if (distance_points > 1600 or distance_points < 1 or dist > -1) {
++	 if (distance_points > 1600 || distance_points < 1 || dist > -1) {
+ 		 radii[idx] = 0;
+ 		 tiles_touched[idx] = 0;
+ 		 scaling[idx] = 0.0f;
+diff --git a/cuda_rasterizer/utils.cu b/cuda_rasterizer/utils.cu
+index ceb8a92..776d3f5 100644
+--- a/cuda_rasterizer/utils.cu
++++ b/cuda_rasterizer/utils.cu
+@@ -26,7 +26,7 @@ __global__ void compute_relocation(
+     for (int i = 1; i <= N_idx; ++i) {
+         for (int k = 0; k <= (i-1); ++k) {
+             float bin_coeff = binoms[(i-1) * n_max + k];
+-            float term = (pow(-1, k) / sqrt(k + 1)) * pow(opacity_new[idx], k + 1);
++            float term = (powf(-1.0f, (float)k) / sqrtf((float)(k + 1))) * powf(opacity_new[idx], (float)(k + 1));
+             denom_sum += (bin_coeff * term);
+         }
+     }
+diff --git a/rasterize_points.cu b/rasterize_points.cu
+index c415c50..cff6d20 100644
+--- a/rasterize_points.cu
++++ b/rasterize_points.cu
+@@ -21,7 +21,15 @@
+  */
+ 
+ #include <math.h>
++// torch/extension.h pulls in dynamo/compiled_autograd.h, which breaks under
++// nvcc+MSVC on torch>=2.9 (C2872 'std' ambiguous). Lighter headers suffice
++// for the tensor API used here; ext.cpp (plain C++) keeps torch/extension.h.
++#ifdef __CUDACC__
++#include <ATen/ATen.h>
++#include <torch/types.h>
++#else
+ #include <torch/extension.h>
++#endif
+ #include <cstdio>
+ #include <sstream>
+ #include <iostream>
+diff --git a/rasterize_points.h b/rasterize_points.h
+index 494fc16..b303f48 100644
+--- a/rasterize_points.h
++++ b/rasterize_points.h
+@@ -21,7 +21,12 @@
+  */
+ 
+  #pragma once
++ #ifdef __CUDACC__
++ #include <ATen/ATen.h>
++ #include <torch/types.h>
++ #else
+  #include <torch/extension.h>
++ #endif
+  #include <cstdio>
+  #include <tuple>
+  #include <string>

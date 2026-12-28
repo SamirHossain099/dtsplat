@@ -4,6 +4,7 @@ Checks the directory tree AND git's view (a gitignored file hides from
 `git ls-files` but still ships in a hand-made zip), per the research
 standing rules. Also enforces the no-em-dash rule on released text files.
 """
+import re
 import subprocess
 from pathlib import Path
 
@@ -59,9 +60,35 @@ def test_no_stray_bytecode():
         assert rel.suffix != ".pyc", f"stray bytecode in package: {rel}"
 
 
-def test_no_em_dashes_in_released_text():
+TEXT_SUFFIXES = {".md", ".cff", ".txt", ".py", ".ps1", ".patch", ".json", ".csv"}
+
+
+def released_text():
     for rel in walk():
         p = ROOT / rel
-        if p.suffix in {".md", ".cff", ".txt"} and p.is_file():
-            text = p.read_text(encoding="utf-8", errors="ignore")
-            assert "—" not in text, f"em dash in released file: {rel}"
+        if p.suffix in TEXT_SUFFIXES and p.is_file():
+            yield rel, p.read_bytes()
+
+
+def test_no_em_dashes_in_released_text():
+    for rel, raw in released_text():
+        assert "\u2014" not in raw.decode("utf-8", errors="ignore"), f"em dash in released file: {rel}"
+
+
+def test_no_local_paths_or_working_notes():
+    # Result files and scripts are copied from a working directory: no machine paths, no working notes.
+    banned = [r"[A-Za-z]:\\+(Projects|Users)", r"/[a-z]/Projects/", r"\bReviewer\b", r"PLAN\.md"]
+    for rel, raw in released_text():
+        if rel.as_posix() == "tests/test_packaging.py":
+            continue
+        text = raw.decode("utf-8", errors="ignore")
+        for pattern in banned:
+            assert not re.search(pattern, text), f"{pattern} in released file: {rel}"
+
+
+def test_patches_are_plain_lf():
+    # A byte order mark or CRLF line endings make `git apply` fail on other machines.
+    for rel, raw in released_text():
+        if rel.suffix == ".patch":
+            assert not raw.startswith(b"\xef\xbb\xbf"), f"byte order mark in {rel}"
+            assert b"\r" not in raw, f"carriage return in {rel}"

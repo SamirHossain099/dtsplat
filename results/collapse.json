@@ -1,0 +1,692 @@
+{
+ "revision/ab/bouncingballs_released_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   107
+  ],
+  "time_range": 0.4704909324645996,
+  "node_range": 0.3186124563217163
+ },
+ "revision/ab/bouncingballs_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   126,
+   117,
+   100
+  ],
+  "time_range": 0.6398964524269104,
+  "node_range": 1.4587836265563965
+ },
+ "revision/ab/bouncingballs_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   127,
+   119,
+   101
+  ],
+  "time_range": 0.7252962589263916,
+  "node_range": 1.1187384128570557
+ },
+ "revision/ab/bouncingballs_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   117,
+   104
+  ],
+  "time_range": 0.707787275314331,
+  "node_range": 1.7756898403167725
+ },
+ "revision/ab/hellwarrior_released_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   126,
+   111
+  ],
+  "time_range": 0.3893567621707916,
+  "node_range": 0.44609639048576355
+ },
+ "revision/ab/hellwarrior_released_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   112
+  ],
+  "time_range": 0.5572366714477539,
+  "node_range": 0.7080553770065308
+ },
+ "revision/ab/hellwarrior_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   128,
+   114
+  ],
+  "time_range": 1.84281325340271,
+  "node_range": 2.983449697494507
+ },
+ "revision/ab/hellwarrior_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   125,
+   111
+  ],
+  "time_range": 1.7194511890411377,
+  "node_range": 2.3529887199401855
+ },
+ "revision/ab/hellwarrior_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   127,
+   124,
+   113
+  ],
+  "time_range": 1.338367223739624,
+  "node_range": 1.9105498790740967
+ },
+ "revision/ab/hook_released_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   126,
+   120
+  ],
+  "time_range": 0.4685715436935425,
+  "node_range": 0.5741969347000122
+ },
+ "revision/ab/hook_released_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   120
+  ],
+  "time_range": 0.5063660144805908,
+  "node_range": 0.5620457530021667
+ },
+ "revision/ab/hook_released_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   117
+  ],
+  "time_range": 0.5118463039398193,
+  "node_range": 0.5536229610443115
+ },
+ "revision/ab/hook_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   126,
+   120,
+   114
+  ],
+  "time_range": 1.071077823638916,
+  "node_range": 1.3184094429016113
+ },
+ "revision/ab/hook_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   112
+  ],
+  "time_range": 0.8482677340507507,
+  "node_range": 0.8575320243835449
+ },
+ "revision/ab/hook_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   123,
+   112
+  ],
+  "time_range": 1.049965739250183,
+  "node_range": 1.1049232482910156
+ },
+ "revision/ab/jumpingjacks_released_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   123,
+   102
+  ],
+  "time_range": 0.7877846956253052,
+  "node_range": 0.4820200204849243
+ },
+ "revision/ab/jumpingjacks_released_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   105
+  ],
+  "time_range": 1.0539734363555908,
+  "node_range": 0.5202620029449463
+ },
+ "revision/ab/jumpingjacks_released_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   125,
+   111
+  ],
+  "time_range": 1.243316888809204,
+  "node_range": 0.5665228366851807
+ },
+ "revision/ab/jumpingjacks_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   125,
+   117
+  ],
+  "time_range": 1.77360999584198,
+  "node_range": 1.3745989799499512
+ },
+ "revision/ab/jumpingjacks_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   122,
+   117
+  ],
+  "time_range": 1.9314312934875488,
+  "node_range": 1.926405429840088
+ },
+ "revision/ab/jumpingjacks_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   116
+  ],
+  "time_range": 1.6071821451187134,
+  "node_range": 1.6957447528839111
+ },
+ "revision/ab/lego_released_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   98
+  ],
+  "time_range": 0.48357731103897095,
+  "node_range": 0.5021405816078186
+ },
+ "revision/ab/lego_released_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   95
+  ],
+  "time_range": 0.4133392870426178,
+  "node_range": 0.42345431447029114
+ },
+ "revision/ab/lego_released_s2": {
+  "alive_per_layer": [
+   128,
+   127,
+   126,
+   95
+  ],
+  "time_range": 0.3731410503387451,
+  "node_range": 0.327074259519577
+ },
+ "revision/ab/lego_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   127,
+   120,
+   86
+  ],
+  "time_range": 0.9781467914581299,
+  "node_range": 0.9543843865394592
+ },
+ "revision/ab/lego_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   126,
+   123,
+   95
+  ],
+  "time_range": 1.1866105794906616,
+  "node_range": 1.770786166191101
+ },
+ "revision/ab/lego_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   127,
+   123,
+   90
+  ],
+  "time_range": 1.1180014610290527,
+  "node_range": 1.4989984035491943
+ },
+ "revision/ab/mutant_released_s0": {
+  "alive_per_layer": [
+   128,
+   127,
+   126,
+   116
+  ],
+  "time_range": 0.466580867767334,
+  "node_range": 0.3652151823043823
+ },
+ "revision/ab/mutant_released_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   117
+  ],
+  "time_range": 0.4439157247543335,
+  "node_range": 0.3959125280380249
+ },
+ "revision/ab/mutant_released_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   126,
+   120
+  ],
+  "time_range": 0.5318360924720764,
+  "node_range": 0.4754410684108734
+ },
+ "revision/ab/mutant_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   125,
+   112
+  ],
+  "time_range": 0.7401467561721802,
+  "node_range": 1.8829939365386963
+ },
+ "revision/ab/mutant_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   122,
+   110
+  ],
+  "time_range": 0.9059170484542847,
+  "node_range": 1.9429242610931396
+ },
+ "revision/ab/mutant_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   127,
+   122,
+   110
+  ],
+  "time_range": 0.8400186896324158,
+  "node_range": 1.8071023225784302
+ },
+ "revision/ab/standup_released_s0": {
+  "alive_per_layer": [
+   128,
+   125,
+   117,
+   94
+  ],
+  "time_range": 1.7098830938339233,
+  "node_range": 0.6641675233840942
+ },
+ "revision/ab/standup_released_s1": {
+  "alive_per_layer": [
+   128,
+   127,
+   118,
+   95
+  ],
+  "time_range": 1.4254182577133179,
+  "node_range": 0.7742446660995483
+ },
+ "revision/ab/standup_released_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   118,
+   112
+  ],
+  "time_range": 1.5110979080200195,
+  "node_range": 0.8379647731781006
+ },
+ "revision/ab/standup_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   116
+  ],
+  "time_range": 0.9102307558059692,
+  "node_range": 1.3695627450942993
+ },
+ "revision/ab/standup_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   126,
+   110
+  ],
+  "time_range": 0.9907745718955994,
+  "node_range": 1.2921512126922607
+ },
+ "revision/ab/standup_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   127,
+   127,
+   112
+  ],
+  "time_range": 1.0412788391113281,
+  "node_range": 1.0306131839752197
+ },
+ "revision/ab/trex_released_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   114
+  ],
+  "time_range": 0.4684498608112335,
+  "node_range": 0.3890347182750702
+ },
+ "revision/ab/trex_released_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   126,
+   109
+  ],
+  "time_range": 0.5592446327209473,
+  "node_range": 0.39737680554389954
+ },
+ "revision/ab/trex_released_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   101
+  ],
+  "time_range": 0.6517531871795654,
+  "node_range": 0.5364637970924377
+ },
+ "revision/ab/trex_submitted_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   125,
+   101
+  ],
+  "time_range": 0.7731872797012329,
+  "node_range": 1.0122339725494385
+ },
+ "revision/ab/trex_submitted_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   96
+  ],
+  "time_range": 0.7595289945602417,
+  "node_range": 1.074076771736145
+ },
+ "revision/ab/trex_submitted_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   100
+  ],
+  "time_range": 0.7566477656364441,
+  "node_range": 1.0135048627853394
+ },
+ "revision/main/bouncingballs_pos_s0": {
+  "alive_per_layer": [
+   128,
+   127,
+   123,
+   104
+  ],
+  "time_range": 1.0191338062286377,
+  "node_range": 2.6934823989868164
+ },
+ "revision/main/bouncingballs_pos_s1": {
+  "alive_per_layer": [
+   128,
+   124,
+   118,
+   95
+  ],
+  "time_range": 0.6934068202972412,
+  "node_range": 1.1859476566314697
+ },
+ "revision/main/bouncingballs_pos_s2": {
+  "alive_per_layer": [
+   128,
+   126,
+   120,
+   102
+  ],
+  "time_range": 0.7062392830848694,
+  "node_range": 1.118884801864624
+ },
+ "revision/main/hellwarrior_pos_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   126,
+   117
+  ],
+  "time_range": 1.2547246217727661,
+  "node_range": 2.1721901893615723
+ },
+ "revision/main/hellwarrior_pos_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   113
+  ],
+  "time_range": 1.5065686702728271,
+  "node_range": 2.1094117164611816
+ },
+ "revision/main/hellwarrior_pos_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   117
+  ],
+  "time_range": 1.2424110174179077,
+  "node_range": 2.0692191123962402
+ },
+ "revision/main/hook_pos_s0": {
+  "alive_per_layer": [
+   128,
+   127,
+   122,
+   115
+  ],
+  "time_range": 0.926512598991394,
+  "node_range": 1.2173042297363281
+ },
+ "revision/main/hook_pos_s1": {
+  "alive_per_layer": [
+   128,
+   127,
+   124,
+   110
+  ],
+  "time_range": 0.76668381690979,
+  "node_range": 0.9684324264526367
+ },
+ "revision/main/hook_pos_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   123,
+   115
+  ],
+  "time_range": 1.0058656930923462,
+  "node_range": 1.2778873443603516
+ },
+ "revision/main/jumpingjacks_pos_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   126,
+   113
+  ],
+  "time_range": 1.799712896347046,
+  "node_range": 1.5460152626037598
+ },
+ "revision/main/jumpingjacks_pos_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   127,
+   117
+  ],
+  "time_range": 1.7766554355621338,
+  "node_range": 1.6397321224212646
+ },
+ "revision/main/jumpingjacks_pos_s2": {
+  "alive_per_layer": [
+   128,
+   127,
+   126,
+   121
+  ],
+  "time_range": 1.5655407905578613,
+  "node_range": 1.724134087562561
+ },
+ "revision/main/lego_pos_s0": {
+  "alive_per_layer": [
+   128,
+   127,
+   120,
+   79
+  ],
+  "time_range": 1.304078459739685,
+  "node_range": 1.5694361925125122
+ },
+ "revision/main/lego_pos_s1": {
+  "alive_per_layer": [
+   128,
+   127,
+   122,
+   69
+  ],
+  "time_range": 1.329518437385559,
+  "node_range": 1.5955928564071655
+ },
+ "revision/main/lego_pos_s2": {
+  "alive_per_layer": [
+   128,
+   127,
+   117,
+   76
+  ],
+  "time_range": 1.544216513633728,
+  "node_range": 1.5189416408538818
+ },
+ "revision/main/mutant_pos_s0": {
+  "alive_per_layer": [
+   128,
+   127,
+   124,
+   116
+  ],
+  "time_range": 0.7360994815826416,
+  "node_range": 2.6052346229553223
+ },
+ "revision/main/mutant_pos_s1": {
+  "alive_per_layer": [
+   128,
+   128,
+   125,
+   113
+  ],
+  "time_range": 0.799444317817688,
+  "node_range": 1.6111576557159424
+ },
+ "revision/main/mutant_pos_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   110
+  ],
+  "time_range": 0.8243368864059448,
+  "node_range": 2.0102438926696777
+ },
+ "revision/main/standup_pos_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   125,
+   116
+  ],
+  "time_range": 1.0096111297607422,
+  "node_range": 1.5594940185546875
+ },
+ "revision/main/standup_pos_s1": {
+  "alive_per_layer": [
+   128,
+   127,
+   125,
+   112
+  ],
+  "time_range": 1.0384669303894043,
+  "node_range": 0.9012799859046936
+ },
+ "revision/main/standup_pos_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   123,
+   114
+  ],
+  "time_range": 1.0473761558532715,
+  "node_range": 1.17290198802948
+ },
+ "revision/main/trex_pos_s0": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   100
+  ],
+  "time_range": 0.9745269417762756,
+  "node_range": 0.9175357818603516
+ },
+ "revision/main/trex_pos_s1": {
+  "alive_per_layer": [
+   128,
+   127,
+   120,
+   99
+  ],
+  "time_range": 1.0396612882614136,
+  "node_range": 1.0647320747375488
+ },
+ "revision/main/trex_pos_s2": {
+  "alive_per_layer": [
+   128,
+   128,
+   124,
+   95
+  ],
+  "time_range": 0.9811025261878967,
+  "node_range": 1.0060200691223145
+ }
+}

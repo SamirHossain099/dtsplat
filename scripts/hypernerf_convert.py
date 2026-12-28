@@ -6,11 +6,17 @@ Camera json: orientation (world-to-camera R, row-major), position (world),
 focal_length, principal_point, image_size [W, H] at scale 1x.
 
 Output: transforms_train.json / transforms_test.json with c2w matrices
-(OpenGL/Blender convention: y up, z back — matching readCamerasFromTransforms,
+(OpenGL/Blender convention: y up, z back, matching readCamerasFromTransforms,
 which flips y/z to COLMAP), per-frame `time` in [0, 1], plus rescaled images
 copied into train/ and test/ dirs as PNG (no alpha).
 
-Usage: python scripts/hypernerf_convert.py data/hypernerf/vrig_3dprinter [--scale 4]
+The camera is a centred pinhole built from the focal length and the image size; the principal
+point, pixel aspect ratio and lens distortion in camera/<id>.json are not used. The HyperNeRF loader
+of 4DGS (hustvl/4DGaussians, scene/hyper_loader.py) makes the same simplification.
+
+Usage: python scripts/hypernerf_convert.py data/hypernerf/vrig_3dprinter [--scale 4] [--out DIR]
+--out writes the images and transforms to another directory (and copies points3d.ply there), so
+two resolutions can exist side by side.
 """
 from __future__ import annotations
 
@@ -28,8 +34,13 @@ def main():
     ap = ArgumentParser()
     ap.add_argument("root", type=str)
     ap.add_argument("--scale", type=int, default=4, help="use rgb/<scale>x images")
+    ap.add_argument("--out", type=str, default=None, help="output directory (default: the scene root)")
     args = ap.parse_args()
     root = Path(args.root)
+    dest = Path(args.out) if args.out else root
+    dest.mkdir(parents=True, exist_ok=True)
+    if dest != root and (root / "points3d.ply").exists():
+        shutil.copyfile(root / "points3d.ply", dest / "points3d.ply")
 
     dataset = json.loads((root / "dataset.json").read_text())
     meta = json.loads((root / "metadata.json").read_text())
@@ -83,7 +94,7 @@ def main():
         src = rgb_dir / f"{fid}.png"
         if not src.exists():
             continue
-        dst_dir = root / split
+        dst_dir = dest / split
         dst_dir.mkdir(exist_ok=True)
         shutil.copyfile(src, dst_dir / f"{fid}.png")
         entry, angle_x = frame_entry(fid, f"./{split}/{fid}")
@@ -91,7 +102,7 @@ def main():
         out[split].append(entry)
 
     for split in ("train", "test"):
-        (root / f"transforms_{split}.json").write_text(json.dumps({
+        (dest / f"transforms_{split}.json").write_text(json.dumps({
             "camera_angle_x": angle_x_final,
             "frames": out[split],
         }, indent=1))

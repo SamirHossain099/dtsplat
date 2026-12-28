@@ -1,7 +1,7 @@
-"""Dynamic Triangle Splatting — Stage 2 trainer on D-NeRF scenes.
+"""Dynamic Triangle Splatting: Stage 2 trainer on D-NeRF scenes.
 
 Joint optimization (monocular input forces it, as in Deformable-3DGS):
-  Phase 1 (warmup):  TS+ static training over ALL frames ignoring time —
+  Phase 1 (warmup):  TS+ static training over ALL frames ignoring time:
                      canonical triangles form as a motion-blurred average.
                      Densification/pruning active (topology may change).
   Phase 2 (dynamic): topology frozen; a deformation model (control nodes or
@@ -18,7 +18,11 @@ import sys
 from argparse import ArgumentParser
 from pathlib import Path
 from random import randint
+import json
+import random
+import time
 
+import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -28,7 +32,6 @@ from dts.tsplus_bridge import TS_ROOT, attach_times, render_deformed  # noqa: E4
 from arguments import ModelParams, OptimizationParams, PipelineParams  # noqa: E402  (TS+ modules)
 from scene import Scene, TriangleModel  # noqa: E402
 from utils.loss_utils import l1_loss, ssim  # noqa: E402
-from utils.image_utils import psnr  # noqa: E402
 from tqdm import tqdm  # noqa: E402
 
 from dts.arap import arap_energy  # noqa: E402
@@ -38,26 +41,15 @@ from dts.mesh import TriMesh  # noqa: E402
 
 
 def build_deformer(kind: str, verts: torch.Tensor, num_nodes: int,
-                   learn_skinning: bool = False) -> torch.nn.Module:
+                   learn_skinning: bool = False, activation: str = "relu",
+                   node_init: str = "noise") -> torch.nn.Module:
     if kind == "mlp":
         # Deformable-3DGS capacity: articulated motion needs more than 6x128
         return DeformationMLP(hidden=256, depth=8, x_freqs=10, t_freqs=6).to(verts.device)
     # knn=8 with many nodes: smoother blending across node boundaries
     return ControlNodeDeformer(verts.detach(), num_nodes=num_nodes, knn=8,
-                               learn_skinning=learn_skinning).to(verts.device)
-
-
-def evaluate(cams, triangles, pipe, background, deformer=None, max_views: int = 10) -> float:
-    psnrs = []
-    with torch.no_grad():
-        for cam in cams[:max_views]:
-            dv = None
-            if deformer is not None:
-                t = torch.tensor(cam.time, device="cuda")
-                dv = deformer(triangles.get_vertices, t)
-            img = render_deformed(cam, triangles, pipe, background, vertices_override=dv)["render"]
-            psnrs.append(psnr(img, cam.original_image.cuda()).mean().item())
-    return sum(psnrs) / len(psnrs)
+                               learn_skinning=learn_skinning,
+                               activation=activation, node_init=node_init).to(verts.device)
 
 
 def main() -> None:
@@ -78,7 +70,7 @@ def main() -> None:
                              "apply it after motion converges to clean geometry)")
     parser.add_argument("--w-edge-hinge", type=float, default=0.0,
                         help="hinge stretch penalty: zero below --hinge-threshold x rest "
-                             "length, quadratic beyond — kills needles, spares motion")
+                             "length, quadratic beyond: kills needles, spares motion")
     parser.add_argument("--hinge-threshold", type=float, default=2.0)
     parser.add_argument("--warmup-tmax", type=float, default=-1.0,
                         help="if >0, warmup trains only on frames with time <= tmax: the "
@@ -105,7 +97,13 @@ def main() -> None:
                              "for static scenes; it destroys deforming geometry once "
                              "densification stops (v19 collapse 27->16 dB)")
     parser.add_argument("--lr-deform", type=float, default=1e-3)
-    parser.add_argument("--test-interval", type=int, default=2000)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--activation", choices=["relu", "silu"], default="relu")
+    parser.add_argument("--node-init", choices=["noise", "pos"], default="noise")
+    parser.add_argument("--lr-ramp", type=int, default=0,
+                        help="raise the node-network learning rate linearly over this many iterations")
+    parser.add_argument("--stop-at", type=int, default=0,
+                        help="stop early without changing any schedule (collapse trials)")
     parser.add_argument("--override-start-pruning", type=int, default=-1,
                         help="delay pruning so warmup-blurred thin geometry (arms) "
                              "survives until the deformer can rescue it")
@@ -113,10 +111,13 @@ def main() -> None:
                         help="extend densification so geometry keeps growing while "
                              "motion refines")
     args = parser.parse_args(sys.argv[1:])
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
     args.iterations = args.total  # keep TS+ LR schedules consistent with our length
     dataset, opt, pipe = lp.extract(args), op.extract(args), pp.extract(args)
 
-    # TS+ schedules are tuned for 30k iterations — scale them to our horizon.
+    # TS+ schedules are tuned for 30k iterations: scale them to our horizon.
     # sigma_until deliberately NOT scaled: fast sigma-hardening bakes in wrong
     # geometry while motion is still being learned (v4 declined after 10k;
     # slow-sigma v3 did not). Sharpness can come from a final polish phase.
@@ -138,16 +139,14 @@ def main() -> None:
     triangles.size_probs_zero_image_space = opt.size_probs_zero_image_space
 
     train_cams = scene.getTrainCameras().copy()
-    test_cams = scene.getTestCameras().copy()
-    attach_times(train_cams, dataset.source_path, load_alpha=True)
-    attach_times(test_cams, dataset.source_path)
-    print(f"{len(train_cams)} train / {len(test_cams)} test cameras, "
+    attach_times(train_cams, dataset.source_path, "train", load_alpha=True)
+    print(f"{len(train_cams)} train cameras, "
           f"t in [{min(c.time for c in train_cams):.2f}, {max(c.time for c in train_cams):.2f}]")
 
     bg_color = [1, 1, 1] if dataset.white_background else [0, 0, 0]
     background = torch.tensor(bg_color, dtype=torch.float32, device="cuda")
 
-    # TS+ schedules (train.py) — sigma stays soft while deformation learns
+    # TS+ schedules (train.py): sigma stays soft while deformation learns
     initial_sigma, final_sigma = opt.set_sigma, 0.0001
     init_opacity, final_opacity = 0.1, 0.9999
     prune_threshold = opt.prune_triangles_threshold
@@ -156,11 +155,16 @@ def main() -> None:
     deform_opt = None
     skin_opt = None
     arap_mesh = None
-    best_psnr = -1.0
 
+    torch.cuda.reset_peak_memory_stats()
+    start = time.time()
     viewpoint_stack = train_cams.copy()
     progress = tqdm(range(1, args.total + 1), desc="DTS training")
+    time_range_log = []
+    peak_triangles = 0
     for iteration in progress:
+        if args.stop_at and iteration > args.stop_at:
+            break
         triangles.update_learning_rate(iteration)
 
         if iteration < opt.sigma_start:
@@ -177,10 +181,11 @@ def main() -> None:
             verts = triangles.get_vertices
             faces = triangles.get_triangle_indices
             deformer = build_deformer(args.deform_model, verts, args.num_nodes,
-                                      learn_skinning=args.learn_skinning)
+                                      learn_skinning=args.learn_skinning,
+                                      activation=args.activation, node_init=args.node_init)
             # skin_logits get their own optimizer: the parameter is replaced on
             # every topology rebuild, and recreating the MAIN optimizer there
-            # wipes MLP momentum every 500 iters (v10 regression)
+            # wipes MLP momentum every 500 iters
             base_params = [p for n, p in deformer.named_parameters() if n != "skin_logits"]
             deform_opt = torch.optim.Adam(base_params, lr=args.lr_deform)
             skin_opt = torch.optim.Adam([deformer.skin_logits], lr=args.lr_deform) \
@@ -234,7 +239,7 @@ def main() -> None:
             arap_mesh.verts = triangles.get_vertices.detach()
             # regularizers see a skinning-detached copy (same values): with a
             # gradient path into the logits, ARAP learns to erase motion via
-            # uniform skinning instead of constraining it (v10/v11 regression)
+            # uniform skinning instead of constraining it
             if args.learn_skinning and args.deform_model == "nodes":
                 deformed_reg = deformer(triangles.get_vertices, t, detach_skinning=True)
             else:
@@ -264,6 +269,12 @@ def main() -> None:
             imp = render_pkg["max_blending"].detach()
             m = imp > triangles.importance_score
             triangles.importance_score[m] = imp[m]
+
+            if iteration % 100 == 0 and args.deform_model == "nodes" and deformer is not None:
+                # how far the node translations move over the sequence; 0 means a static model
+                tr = torch.stack([deformer.node_transforms(torch.tensor(x, device="cuda"))[1]
+                                  for x in (0.0, 0.25, 0.5, 0.75, 1.0)])
+                time_range_log.append((iteration, float((tr.max(0).values - tr.min(0).values).max())))
 
             if iteration % 50 == 0:
                 progress.set_postfix({"loss": f"{loss.item():.4f}",
@@ -311,7 +322,7 @@ def main() -> None:
                                      / max(1, opt.final_opacity_iter - opt.start_opacity_floor)))
                     triangles.update_min_weight(min(init_opacity + (final_opacity - init_opacity) * a,
                                                     final_opacity))
-                    # TS+ ratchet: opacify AND cull harder together — capped for dynamics
+                    # TS+ ratchet: opacify AND cull harder together, capped for dynamics
                     prune_threshold = min(prune_threshold + 0.01, args.prune_cap)
 
                 # topology changed -> refresh skinning + ARAP graph (learned
@@ -325,11 +336,16 @@ def main() -> None:
                                                         lr=args.lr_deform)
                     arap_mesh = TriMesh(verts_now.clone(),
                                         triangles.get_triangle_indices.detach().clone())
+                peak_triangles = max(peak_triangles, int(triangles.get_triangle_indices.shape[0]))
+                torch.cuda.empty_cache()  # maintenance leaves large freed blocks; hand them back
 
         if deform_opt is not None:
             # per-vertex MLP has ~500k params; a 1.0 norm clip strangles it
             torch.nn.utils.clip_grad_norm_(deformer.parameters(),
                                            5.0 if args.deform_model == "mlp" else 1.0)
+            if args.lr_ramp > 0:
+                for group in deform_opt.param_groups:
+                    group["lr"] = args.lr_deform * min(1.0, (iteration - args.warmup + 1) / args.lr_ramp)
             deform_opt.step()
             deform_opt.zero_grad(set_to_none=True)
             if skin_opt is not None:
@@ -338,25 +354,24 @@ def main() -> None:
         triangles.optimizer.step()
         triangles.optimizer.zero_grad(set_to_none=True)
 
-        if iteration % args.test_interval == 0 or iteration == args.total:
-            test_psnr = evaluate(test_cams, triangles, pipe, background, deformer)
-            n_tri = triangles.get_triangle_indices.shape[0]
-            tqdm.write(f"[iter {iteration}] test PSNR {test_psnr:.3f} dB, {n_tri} tris "
-                       f"({'dynamic' if deformer is not None else 'static warmup'})")
-            if deformer is not None and test_psnr > best_psnr:
-                best_psnr = test_psnr
-                scene.save(iteration)
-                torch.save({"kind": args.deform_model, "state": deformer.state_dict(),
-                            "num_nodes": args.num_nodes, "iteration": iteration,
-                            "test_psnr": test_psnr},
-                           Path(dataset.model_path) / "deformer_best.pt")
-                tqdm.write(f"  ^ new best, checkpoint saved (iteration_{iteration})")
-
+    # No evaluation happens during training: the last iteration is the result, so no
+    # checkpoint is ever chosen by a test score.
     scene.save(args.total)
+    import diff_triangle_rasterization
+    record = {**{k: v for k, v in vars(args).items() if isinstance(v, (int, float, str, bool))},
+              "rasterizer": str(Path(diff_triangle_rasterization.__file__).parent),
+              "time_range_log": time_range_log,
+              "train_seconds": time.time() - start,
+              "peak_memory_GB": torch.cuda.max_memory_allocated() / 2 ** 30,
+              "peak_reserved_GB": torch.cuda.max_memory_reserved() / 2 ** 30,
+              "peak_triangles": peak_triangles,
+              "triangles": int(triangles.get_triangle_indices.shape[0])}
+    (Path(dataset.model_path) / "run.json").write_text(json.dumps(record, indent=1))
     if deformer is not None:
         out = Path(dataset.model_path) / "deformer.pt"
         torch.save({"kind": args.deform_model, "state": deformer.state_dict(),
-                    "num_nodes": args.num_nodes}, out)
+                    "num_nodes": args.num_nodes,
+                    "activation": args.activation, "node_init": args.node_init}, out)
         print(f"deformer saved to {out}")
 
 

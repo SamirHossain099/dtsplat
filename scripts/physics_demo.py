@@ -1,4 +1,4 @@
-"""Stage-3 physics demo: simulate the reconstruction DIRECTLY — zero conversion.
+"""Stage-3 physics demo: simulate the reconstruction DIRECTLY, with zero conversion.
 
 Loads a trained DTS checkpoint, treats its triangle vertices as particles and
 its true mesh edges as springs (rest lengths from the reconstruction), drops
@@ -38,7 +38,7 @@ dataset, opt, pipe = lp.extract(args), op.extract(args), pp.extract(args)
 triangles = TriangleModel(dataset.sh_degree)
 scene = Scene(dataset, triangles, opt.set_weight, opt.set_sigma, load_iteration=-1, shuffle=False)
 cams = scene.getTestCameras()
-attach_times(cams, dataset.source_path)
+attach_times(cams, dataset.source_path, "test")
 cam = cams[0]
 bg = torch.tensor([1, 1, 1], dtype=torch.float32, device="cuda")
 
@@ -59,7 +59,7 @@ print(f"up axis = {'xyz'[up_axis]}, floor at {floor:.3f}")
 # ---- shape-matching soft body (Mueller et al. 2005) ----
 # Pure edge-springs collapse a surface-shell triangle soup; shape matching
 # blends particles toward the best-fit rigid transform of the rest pose each
-# step — soft but structurally stable, and robust to soup connectivity.
+# step: soft but structurally stable, and robust to soup connectivity.
 rest_x = x.clone()
 cm_rest = rest_x.mean(0)
 q_rest = rest_x - cm_rest

@@ -1,11 +1,11 @@
 """Minimal differentiable soft triangle rasterizer (SoftRas-style aggregation).
 
-Pure PyTorch, O(F·H·W) — intended for toy-scale validation of the deformation
+Pure PyTorch, O(F·H·W), intended for toy-scale validation of the deformation
 stage, NOT for real scenes. Real scenes plug into the Triangle Splatting+
 CUDA rasterizer (external/); this module exists so the deformation/ARAP
 pipeline can be developed and unit-tested end-to-end without it.
 
-Convention: OpenCV pinhole — camera looks down +z, x right, y down.
+Convention: OpenCV pinhole: camera looks down +z, x right, y down.
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ def render(verts: torch.Tensor, faces: torch.Tensor, colors: torch.Tensor, cam: 
 
     sigma: edge softness in barycentric units. Faces are combined by
     depth-sorted alpha compositing (soft coverage acts as alpha), matching
-    opaque-triangle splatting semantics — numerically robust, no exponentials.
+    opaque-triangle splatting semantics: numerically robust, no exponentials.
     """
     device = verts.device
     H, W = cam.height, cam.width
